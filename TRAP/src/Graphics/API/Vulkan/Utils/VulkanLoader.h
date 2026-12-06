@@ -21,7 +21,7 @@ Modified by: Jan "GamesTrap" Schuerkamp
 #endif /*VULKAN_H_ && !VK_NO_PROTOTYPES*/
 
 /* VULKANLOADER_GENERATE_VERSION_DEFINE */
-#define VULKANLOADER_HEADER_VERSION 369
+#define VULKANLOADER_HEADER_VERSION 370
 /* VULKANLOADER_GENERATE_VERSION_DEFINE */
 
 /* VULKANLOADER_GENERATE_COMPLETE_VERSION_DEFINE */
@@ -37,7 +37,7 @@ Modified by: Jan "GamesTrap" Schuerkamp
 /* VULKANLOADER_GENERATE_MINOR_VERSION_DEFINE */
 
 /* VULKANLOADER_GENERATE_PATCH_VERSION_DEFINE */
-#define VULKANLOADER_HEADER_VERSION_PATCH 369
+#define VULKANLOADER_HEADER_VERSION_PATCH 370
 /* VULKANLOADER_GENERATE_PATCH_VERSION_DEFINE */
 
 #ifndef VK_NO_PROTOTYPES
@@ -293,6 +293,11 @@ struct VkInstanceTable
 #else
 	std::array<PFN_vkVoidFunction, 1u> padding_c8d35e9d;
 #endif /* defined(VK_EXT_cooperative_matrix_maintenance1) */
+#if defined(VK_EXT_cooperative_vector)
+	PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+#else
+	std::array<PFN_vkVoidFunction, 1u> padding_59c59ffa;
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_debug_report)
 	PFN_vkCreateDebugReportCallbackEXT vkCreateDebugReportCallbackEXT;
 	PFN_vkDebugReportMessageEXT vkDebugReportMessageEXT;
@@ -947,6 +952,12 @@ struct VkDeviceTable
 #else
 	std::array<PFN_vkVoidFunction, 2u> padding_ab532c18;
 #endif /* defined(VK_EXT_conditional_rendering) */
+#if defined(VK_EXT_cooperative_vector)
+	PFN_vkCmdConvertCooperativeVectorMatrixEXT vkCmdConvertCooperativeVectorMatrixEXT;
+	PFN_vkConvertCooperativeVectorMatrixEXT vkConvertCooperativeVectorMatrixEXT;
+#else
+	std::array<PFN_vkVoidFunction, 2u> padding_7f4ad63a;
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3))
 	PFN_vkCmdBeginCustomResolveEXT vkCmdBeginCustomResolveEXT;
 #else
@@ -2146,6 +2157,9 @@ extern PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT vkGetPhysicalDeviceCal
 #if defined(VK_EXT_cooperative_matrix_maintenance1)
 extern PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT vkGetPhysicalDeviceCooperativeMatrixProperties2EXT;
 #endif /* defined(VK_EXT_cooperative_matrix_maintenance1) */
+#if defined(VK_EXT_cooperative_vector)
+extern PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_debug_report)
 extern PFN_vkCreateDebugReportCallbackEXT vkCreateDebugReportCallbackEXT;
 extern PFN_vkDebugReportMessageEXT vkDebugReportMessageEXT;
@@ -2652,6 +2666,10 @@ extern PFN_vkCmdSetColorWriteEnableEXT vkCmdSetColorWriteEnableEXT;
 extern PFN_vkCmdBeginConditionalRenderingEXT vkCmdBeginConditionalRenderingEXT;
 extern PFN_vkCmdEndConditionalRenderingEXT vkCmdEndConditionalRenderingEXT;
 #endif /* defined(VK_EXT_conditional_rendering) */
+#if defined(VK_EXT_cooperative_vector)
+extern PFN_vkCmdConvertCooperativeVectorMatrixEXT vkCmdConvertCooperativeVectorMatrixEXT;
+extern PFN_vkConvertCooperativeVectorMatrixEXT vkConvertCooperativeVectorMatrixEXT;
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3))
 extern PFN_vkCmdBeginCustomResolveEXT vkCmdBeginCustomResolveEXT;
 #endif /* defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3)) */
@@ -3679,6 +3697,9 @@ static void VkGenLoadInstance(void* const context, VkGenLoaderFunction load)
 #if defined(VK_EXT_cooperative_matrix_maintenance1)
 	vkGetPhysicalDeviceCooperativeMatrixProperties2EXT = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT>(load(context, "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT"));
 #endif /* defined(VK_EXT_cooperative_matrix_maintenance1) */
+#if defined(VK_EXT_cooperative_vector)
+	vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT>(load(context, "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT"));
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_debug_report)
 	vkCreateDebugReportCallbackEXT = reinterpret_cast<PFN_vkCreateDebugReportCallbackEXT>(load(context, "vkCreateDebugReportCallbackEXT"));
 	vkDebugReportMessageEXT = reinterpret_cast<PFN_vkDebugReportMessageEXT>(load(context, "vkDebugReportMessageEXT"));
@@ -4186,6 +4207,10 @@ static void VkGenLoadDevice(void* const context, VkGenLoaderFunction load)
 	vkCmdBeginConditionalRenderingEXT = reinterpret_cast<PFN_vkCmdBeginConditionalRenderingEXT>(load(context, "vkCmdBeginConditionalRenderingEXT"));
 	vkCmdEndConditionalRenderingEXT = reinterpret_cast<PFN_vkCmdEndConditionalRenderingEXT>(load(context, "vkCmdEndConditionalRenderingEXT"));
 #endif /* defined(VK_EXT_conditional_rendering) */
+#if defined(VK_EXT_cooperative_vector)
+	vkCmdConvertCooperativeVectorMatrixEXT = reinterpret_cast<PFN_vkCmdConvertCooperativeVectorMatrixEXT>(load(context, "vkCmdConvertCooperativeVectorMatrixEXT"));
+	vkConvertCooperativeVectorMatrixEXT = reinterpret_cast<PFN_vkConvertCooperativeVectorMatrixEXT>(load(context, "vkConvertCooperativeVectorMatrixEXT"));
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3))
 	vkCmdBeginCustomResolveEXT = reinterpret_cast<PFN_vkCmdBeginCustomResolveEXT>(load(context, "vkCmdBeginCustomResolveEXT"));
 #endif /* defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3)) */
@@ -5042,6 +5067,9 @@ static void VkGenLoadInstanceTable(VkInstanceTable& table, VkInstance instance, 
 #if defined(VK_EXT_cooperative_matrix_maintenance1)
 	table.vkGetPhysicalDeviceCooperativeMatrixProperties2EXT = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT>(load(instance, "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT"));
 #endif /* defined(VK_EXT_cooperative_matrix_maintenance1) */
+#if defined(VK_EXT_cooperative_vector)
+	table.vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT>(load(instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT"));
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_debug_report)
 	table.vkCreateDebugReportCallbackEXT = reinterpret_cast<PFN_vkCreateDebugReportCallbackEXT>(load(instance, "vkCreateDebugReportCallbackEXT"));
 	table.vkDebugReportMessageEXT = reinterpret_cast<PFN_vkDebugReportMessageEXT>(load(instance, "vkDebugReportMessageEXT"));
@@ -5549,6 +5577,10 @@ static void VkGenLoadDeviceTable(VkDeviceTable& table, VkDevice device, VkGenLoa
 	table.vkCmdBeginConditionalRenderingEXT = reinterpret_cast<PFN_vkCmdBeginConditionalRenderingEXT>(load(device, "vkCmdBeginConditionalRenderingEXT"));
 	table.vkCmdEndConditionalRenderingEXT = reinterpret_cast<PFN_vkCmdEndConditionalRenderingEXT>(load(device, "vkCmdEndConditionalRenderingEXT"));
 #endif /* defined(VK_EXT_conditional_rendering) */
+#if defined(VK_EXT_cooperative_vector)
+	table.vkCmdConvertCooperativeVectorMatrixEXT = reinterpret_cast<PFN_vkCmdConvertCooperativeVectorMatrixEXT>(load(device, "vkCmdConvertCooperativeVectorMatrixEXT"));
+	table.vkConvertCooperativeVectorMatrixEXT = reinterpret_cast<PFN_vkConvertCooperativeVectorMatrixEXT>(load(device, "vkConvertCooperativeVectorMatrixEXT"));
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3))
 	table.vkCmdBeginCustomResolveEXT = reinterpret_cast<PFN_vkCmdBeginCustomResolveEXT>(load(device, "vkCmdBeginCustomResolveEXT"));
 #endif /* defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3)) */
@@ -6714,6 +6746,11 @@ inline PFN_vkCmdEndConditionalRenderingEXT vkCmdEndConditionalRenderingEXT;
 #if defined(VK_EXT_cooperative_matrix_maintenance1)
 inline PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT vkGetPhysicalDeviceCooperativeMatrixProperties2EXT;
 #endif /* defined(VK_EXT_cooperative_matrix_maintenance1) */
+#if defined(VK_EXT_cooperative_vector)
+inline PFN_vkCmdConvertCooperativeVectorMatrixEXT vkCmdConvertCooperativeVectorMatrixEXT;
+inline PFN_vkConvertCooperativeVectorMatrixEXT vkConvertCooperativeVectorMatrixEXT;
+inline PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+#endif /* defined(VK_EXT_cooperative_vector) */
 #if defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3))
 inline PFN_vkCmdBeginCustomResolveEXT vkCmdBeginCustomResolveEXT;
 #endif /* defined(VK_EXT_custom_resolve) && (defined(VK_KHR_dynamic_rendering) || defined(VK_VERSION_1_3)) */
