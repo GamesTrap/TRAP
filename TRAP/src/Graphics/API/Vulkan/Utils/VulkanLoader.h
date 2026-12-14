@@ -21,7 +21,7 @@ Modified by: Jan "GamesTrap" Schuerkamp
 #endif /*VULKAN_H_ && !VK_NO_PROTOTYPES*/
 
 /* VULKANLOADER_GENERATE_VERSION_DEFINE */
-#define VULKANLOADER_HEADER_VERSION 370
+#define VULKANLOADER_HEADER_VERSION 371
 /* VULKANLOADER_GENERATE_VERSION_DEFINE */
 
 /* VULKANLOADER_GENERATE_COMPLETE_VERSION_DEFINE */
@@ -37,7 +37,7 @@ Modified by: Jan "GamesTrap" Schuerkamp
 /* VULKANLOADER_GENERATE_MINOR_VERSION_DEFINE */
 
 /* VULKANLOADER_GENERATE_PATCH_VERSION_DEFINE */
-#define VULKANLOADER_HEADER_VERSION_PATCH 370
+#define VULKANLOADER_HEADER_VERSION_PATCH 371
 /* VULKANLOADER_GENERATE_PATCH_VERSION_DEFINE */
 
 #ifndef VK_NO_PROTOTYPES
@@ -523,6 +523,12 @@ struct VkInstanceTable
 #else
 	std::array<PFN_vkVoidFunction, 2u> padding_41c66e6;
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+	PFN_vkGetApplicationDriverStateDataNV vkGetApplicationDriverStateDataNV;
+	PFN_vkRestoreApplicationDriverStateNV vkRestoreApplicationDriverStateNV;
+#else
+	std::array<PFN_vkVoidFunction, 2u> padding_2f60a2cf;
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 	PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
 #else
@@ -2311,6 +2317,10 @@ extern PFN_vkCreateViSurfaceNN vkCreateViSurfaceNN;
 extern PFN_vkAcquireWinrtDisplayNV vkAcquireWinrtDisplayNV;
 extern PFN_vkGetWinrtDisplayNV vkGetWinrtDisplayNV;
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+extern PFN_vkGetApplicationDriverStateDataNV vkGetApplicationDriverStateDataNV;
+extern PFN_vkRestoreApplicationDriverStateNV vkRestoreApplicationDriverStateNV;
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 extern PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
 #endif /* defined(VK_NV_cooperative_matrix) */
@@ -3851,6 +3861,10 @@ static void VkGenLoadInstance(void* const context, VkGenLoaderFunction load)
 	vkAcquireWinrtDisplayNV = reinterpret_cast<PFN_vkAcquireWinrtDisplayNV>(load(context, "vkAcquireWinrtDisplayNV"));
 	vkGetWinrtDisplayNV = reinterpret_cast<PFN_vkGetWinrtDisplayNV>(load(context, "vkGetWinrtDisplayNV"));
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+	vkGetApplicationDriverStateDataNV = reinterpret_cast<PFN_vkGetApplicationDriverStateDataNV>(load(context, "vkGetApplicationDriverStateDataNV"));
+	vkRestoreApplicationDriverStateNV = reinterpret_cast<PFN_vkRestoreApplicationDriverStateNV>(load(context, "vkRestoreApplicationDriverStateNV"));
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 	vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV>(load(context, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV"));
 #endif /* defined(VK_NV_cooperative_matrix) */
@@ -5221,6 +5235,10 @@ static void VkGenLoadInstanceTable(VkInstanceTable& table, VkInstance instance, 
 	table.vkAcquireWinrtDisplayNV = reinterpret_cast<PFN_vkAcquireWinrtDisplayNV>(load(instance, "vkAcquireWinrtDisplayNV"));
 	table.vkGetWinrtDisplayNV = reinterpret_cast<PFN_vkGetWinrtDisplayNV>(load(instance, "vkGetWinrtDisplayNV"));
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+	table.vkGetApplicationDriverStateDataNV = reinterpret_cast<PFN_vkGetApplicationDriverStateDataNV>(load(instance, "vkGetApplicationDriverStateDataNV"));
+	table.vkRestoreApplicationDriverStateNV = reinterpret_cast<PFN_vkRestoreApplicationDriverStateNV>(load(instance, "vkRestoreApplicationDriverStateNV"));
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_cooperative_matrix)
 	table.vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = reinterpret_cast<PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV>(load(instance, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV"));
 #endif /* defined(VK_NV_cooperative_matrix) */
@@ -7417,6 +7435,10 @@ inline PFN_vkGetDeviceCombinedImageSamplerIndexNVX vkGetDeviceCombinedImageSampl
 inline PFN_vkAcquireWinrtDisplayNV vkAcquireWinrtDisplayNV;
 inline PFN_vkGetWinrtDisplayNV vkGetWinrtDisplayNV;
 #endif /* defined(VK_NV_acquire_winrt_display) */
+#if defined(VK_NV_application_driver_state)
+inline PFN_vkGetApplicationDriverStateDataNV vkGetApplicationDriverStateDataNV;
+inline PFN_vkRestoreApplicationDriverStateNV vkRestoreApplicationDriverStateNV;
+#endif /* defined(VK_NV_application_driver_state) */
 #if defined(VK_NV_clip_space_w_scaling)
 inline PFN_vkCmdSetViewportWScalingNV vkCmdSetViewportWScalingNV;
 #endif /* defined(VK_NV_clip_space_w_scaling) */
